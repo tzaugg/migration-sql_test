@@ -15,7 +15,8 @@ GRANT SELECT ON TABLE stable_classic_tz_catalog.finance_db.fx_positions TO `team
 GRANT MODIFY, SELECT ON TABLE stable_classic_tz_catalog.finance_db.transactions TO `team_finance`;  -- citi_finance_transactions_rw
 GRANT MODIFY, SELECT ON TABLE stable_classic_tz_catalog.finance_db.transactions TO `team_finance`;  -- citi_finance_transactions_rw
 GRANT MODIFY, SELECT ON TABLE stable_classic_tz_catalog.finance_db.transactions TO `team_finance`;  -- citi_finance_transactions_rw
-GRANT ALL PRIVILEGES ON SCHEMA stable_classic_tz_catalog.finance_db TO `team_finance` WITH GRANT OPTION;  -- citi_finance_admin
+-- NOTE (review fix): UC does not support WITH GRANT OPTION on ALL PRIVILEGES; delegation in UC is via ownership (ALTER SCHEMA ... OWNER TO). Dropped the flag to keep the admin grant applyable.
+GRANT ALL PRIVILEGES ON SCHEMA stable_classic_tz_catalog.finance_db TO `team_finance`;  -- citi_finance_admin
 GRANT SELECT ON SCHEMA stable_classic_tz_catalog.finance_db TO `team_compliance`;  -- citi_finance_admin
 GRANT SELECT ON TABLE stable_classic_tz_catalog.finance_db.fx_positions TO `team_treasury`;  -- citi_treasury_positions
 GRANT SELECT ON TABLE stable_classic_tz_catalog.finance_db.fx_positions TO `team_wealth_mgmt`;  -- citi_treasury_positions
