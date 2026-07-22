@@ -1,0 +1,467 @@
+{
+  "generated_at": "2026-07-22T16:22:27.059566",
+  "denominator": "ranger_known_tables",
+  "min_tables_to_recommend": 2,
+  "review_coverage_threshold": 0.8,
+  "summary": {
+    "groups_analyzed": 17,
+    "roll_ups_recommended": 11,
+    "schemas_touched": 3,
+    "table_grants_collapsible": 35,
+    "schema_grants_after": 11,
+    "by_tier": {
+      "SAFE": 0,
+      "REVIEW": 0,
+      "RISKY": 11
+    },
+    "redundant_table_grants": 4
+  },
+  "recommendations": [
+    {
+      "catalog": "stable_classic_tz_catalog",
+      "schema": "finance_db",
+      "fq_schema": "stable_classic_tz_catalog.finance_db",
+      "principal": "team_compliance",
+      "privilege": "SELECT",
+      "raw_table_count": 5,
+      "raw_tables": [
+        "accounts",
+        "employees",
+        "fx_positions",
+        "transactions",
+        "wire_transfers"
+      ],
+      "known_table_count": 6,
+      "coverage_pct": 83.3,
+      "over_grant_count": 1,
+      "over_grant_tables": [
+        "bond_positions"
+      ],
+      "already_schema_level": true,
+      "with_grant_option": false,
+      "tier": "REDUNDANT",
+      "recommended": false,
+      "suggested_grant": "GRANT SELECT ON SCHEMA stable_classic_tz_catalog.finance_db TO `team_compliance`;"
+    },
+    {
+      "catalog": "stable_classic_tz_catalog",
+      "schema": "finance_db",
+      "fq_schema": "stable_classic_tz_catalog.finance_db",
+      "principal": "team_finance",
+      "privilege": "MODIFY",
+      "raw_table_count": 1,
+      "raw_tables": [
+        "transactions"
+      ],
+      "known_table_count": 6,
+      "coverage_pct": 16.7,
+      "over_grant_count": 5,
+      "over_grant_tables": [
+        "accounts",
+        "bond_positions",
+        "employees",
+        "fx_positions",
+        "wire_transfers"
+      ],
+      "already_schema_level": false,
+      "with_grant_option": false,
+      "tier": "RISKY",
+      "recommended": false,
+      "suggested_grant": "GRANT MODIFY ON SCHEMA stable_classic_tz_catalog.finance_db TO `team_finance`;"
+    },
+    {
+      "catalog": "stable_classic_tz_catalog",
+      "schema": "finance_db",
+      "fq_schema": "stable_classic_tz_catalog.finance_db",
+      "principal": "team_finance",
+      "privilege": "SELECT",
+      "raw_table_count": 3,
+      "raw_tables": [
+        "fx_positions",
+        "transactions",
+        "wire_transfers"
+      ],
+      "known_table_count": 6,
+      "coverage_pct": 50.0,
+      "over_grant_count": 3,
+      "over_grant_tables": [
+        "accounts",
+        "bond_positions",
+        "employees"
+      ],
+      "already_schema_level": false,
+      "with_grant_option": false,
+      "tier": "RISKY",
+      "recommended": true,
+      "suggested_grant": "GRANT SELECT ON SCHEMA stable_classic_tz_catalog.finance_db TO `team_finance`;"
+    },
+    {
+      "catalog": "stable_classic_tz_catalog",
+      "schema": "finance_db",
+      "fq_schema": "stable_classic_tz_catalog.finance_db",
+      "principal": "team_treasury",
+      "privilege": "SELECT",
+      "raw_table_count": 2,
+      "raw_tables": [
+        "bond_positions",
+        "fx_positions"
+      ],
+      "known_table_count": 6,
+      "coverage_pct": 33.3,
+      "over_grant_count": 4,
+      "over_grant_tables": [
+        "accounts",
+        "employees",
+        "transactions",
+        "wire_transfers"
+      ],
+      "already_schema_level": false,
+      "with_grant_option": false,
+      "tier": "RISKY",
+      "recommended": true,
+      "suggested_grant": "GRANT SELECT ON SCHEMA stable_classic_tz_catalog.finance_db TO `team_treasury`;"
+    },
+    {
+      "catalog": "stable_classic_tz_catalog",
+      "schema": "finance_db",
+      "fq_schema": "stable_classic_tz_catalog.finance_db",
+      "principal": "team_wealth_mgmt",
+      "privilege": "SELECT",
+      "raw_table_count": 2,
+      "raw_tables": [
+        "bond_positions",
+        "fx_positions"
+      ],
+      "known_table_count": 6,
+      "coverage_pct": 33.3,
+      "over_grant_count": 4,
+      "over_grant_tables": [
+        "accounts",
+        "employees",
+        "transactions",
+        "wire_transfers"
+      ],
+      "already_schema_level": false,
+      "with_grant_option": false,
+      "tier": "RISKY",
+      "recommended": true,
+      "suggested_grant": "GRANT SELECT ON SCHEMA stable_classic_tz_catalog.finance_db TO `team_wealth_mgmt`;"
+    },
+    {
+      "catalog": "stable_classic_tz_catalog",
+      "schema": "hr_db",
+      "fq_schema": "stable_classic_tz_catalog.hr_db",
+      "principal": "team_compliance",
+      "privilege": "SELECT",
+      "raw_table_count": 5,
+      "raw_tables": [
+        "accounts",
+        "employees",
+        "headcount",
+        "org_chart",
+        "transactions"
+      ],
+      "known_table_count": 6,
+      "coverage_pct": 83.3,
+      "over_grant_count": 1,
+      "over_grant_tables": [
+        "payroll"
+      ],
+      "already_schema_level": true,
+      "with_grant_option": false,
+      "tier": "REDUNDANT",
+      "recommended": false,
+      "suggested_grant": "GRANT SELECT ON SCHEMA stable_classic_tz_catalog.hr_db TO `team_compliance`;"
+    },
+    {
+      "catalog": "stable_classic_tz_catalog",
+      "schema": "hr_db",
+      "fq_schema": "stable_classic_tz_catalog.hr_db",
+      "principal": "team_hr",
+      "privilege": "SELECT",
+      "raw_table_count": 4,
+      "raw_tables": [
+        "employees",
+        "headcount",
+        "org_chart",
+        "payroll"
+      ],
+      "known_table_count": 6,
+      "coverage_pct": 66.7,
+      "over_grant_count": 2,
+      "over_grant_tables": [
+        "accounts",
+        "transactions"
+      ],
+      "already_schema_level": false,
+      "with_grant_option": false,
+      "tier": "RISKY",
+      "recommended": true,
+      "suggested_grant": "GRANT SELECT ON SCHEMA stable_classic_tz_catalog.hr_db TO `team_hr`;"
+    },
+    {
+      "catalog": "stable_classic_tz_catalog",
+      "schema": "hr_db",
+      "fq_schema": "stable_classic_tz_catalog.hr_db",
+      "principal": "team_operations",
+      "privilege": "SELECT",
+      "raw_table_count": 1,
+      "raw_tables": [
+        "payroll"
+      ],
+      "known_table_count": 6,
+      "coverage_pct": 16.7,
+      "over_grant_count": 5,
+      "over_grant_tables": [
+        "accounts",
+        "employees",
+        "headcount",
+        "org_chart",
+        "transactions"
+      ],
+      "already_schema_level": false,
+      "with_grant_option": false,
+      "tier": "RISKY",
+      "recommended": false,
+      "suggested_grant": "GRANT SELECT ON SCHEMA stable_classic_tz_catalog.hr_db TO `team_operations`;"
+    },
+    {
+      "catalog": "stable_classic_tz_catalog",
+      "schema": "sales_db",
+      "fq_schema": "stable_classic_tz_catalog.sales_db",
+      "principal": "team_compliance",
+      "privilege": "SELECT",
+      "raw_table_count": 3,
+      "raw_tables": [
+        "accounts",
+        "employees",
+        "transactions"
+      ],
+      "known_table_count": 7,
+      "coverage_pct": 42.9,
+      "over_grant_count": 4,
+      "over_grant_tables": [
+        "customer_profiles",
+        "leads",
+        "opportunities",
+        "product_holdings"
+      ],
+      "already_schema_level": true,
+      "with_grant_option": false,
+      "tier": "REDUNDANT",
+      "recommended": false,
+      "suggested_grant": "GRANT SELECT ON SCHEMA stable_classic_tz_catalog.sales_db TO `team_compliance`;"
+    },
+    {
+      "catalog": "stable_classic_tz_catalog",
+      "schema": "sales_db",
+      "fq_schema": "stable_classic_tz_catalog.sales_db",
+      "principal": "team_corp_banking",
+      "privilege": "MODIFY",
+      "raw_table_count": 2,
+      "raw_tables": [
+        "leads",
+        "opportunities"
+      ],
+      "known_table_count": 7,
+      "coverage_pct": 28.6,
+      "over_grant_count": 5,
+      "over_grant_tables": [
+        "accounts",
+        "customer_profiles",
+        "employees",
+        "product_holdings",
+        "transactions"
+      ],
+      "already_schema_level": false,
+      "with_grant_option": false,
+      "tier": "RISKY",
+      "recommended": true,
+      "suggested_grant": "GRANT MODIFY ON SCHEMA stable_classic_tz_catalog.sales_db TO `team_corp_banking`;"
+    },
+    {
+      "catalog": "stable_classic_tz_catalog",
+      "schema": "sales_db",
+      "fq_schema": "stable_classic_tz_catalog.sales_db",
+      "principal": "team_corp_banking",
+      "privilege": "SELECT",
+      "raw_table_count": 5,
+      "raw_tables": [
+        "accounts",
+        "customer_profiles",
+        "leads",
+        "opportunities",
+        "product_holdings"
+      ],
+      "known_table_count": 7,
+      "coverage_pct": 71.4,
+      "over_grant_count": 2,
+      "over_grant_tables": [
+        "employees",
+        "transactions"
+      ],
+      "already_schema_level": false,
+      "with_grant_option": false,
+      "tier": "RISKY",
+      "recommended": true,
+      "suggested_grant": "GRANT SELECT ON SCHEMA stable_classic_tz_catalog.sales_db TO `team_corp_banking`;"
+    },
+    {
+      "catalog": "stable_classic_tz_catalog",
+      "schema": "sales_db",
+      "fq_schema": "stable_classic_tz_catalog.sales_db",
+      "principal": "team_retail_banking",
+      "privilege": "MODIFY",
+      "raw_table_count": 2,
+      "raw_tables": [
+        "leads",
+        "opportunities"
+      ],
+      "known_table_count": 7,
+      "coverage_pct": 28.6,
+      "over_grant_count": 5,
+      "over_grant_tables": [
+        "accounts",
+        "customer_profiles",
+        "employees",
+        "product_holdings",
+        "transactions"
+      ],
+      "already_schema_level": false,
+      "with_grant_option": false,
+      "tier": "RISKY",
+      "recommended": true,
+      "suggested_grant": "GRANT MODIFY ON SCHEMA stable_classic_tz_catalog.sales_db TO `team_retail_banking`;"
+    },
+    {
+      "catalog": "stable_classic_tz_catalog",
+      "schema": "sales_db",
+      "fq_schema": "stable_classic_tz_catalog.sales_db",
+      "principal": "team_retail_banking",
+      "privilege": "SELECT",
+      "raw_table_count": 5,
+      "raw_tables": [
+        "accounts",
+        "customer_profiles",
+        "leads",
+        "opportunities",
+        "product_holdings"
+      ],
+      "known_table_count": 7,
+      "coverage_pct": 71.4,
+      "over_grant_count": 2,
+      "over_grant_tables": [
+        "employees",
+        "transactions"
+      ],
+      "already_schema_level": false,
+      "with_grant_option": false,
+      "tier": "RISKY",
+      "recommended": true,
+      "suggested_grant": "GRANT SELECT ON SCHEMA stable_classic_tz_catalog.sales_db TO `team_retail_banking`;"
+    },
+    {
+      "catalog": "stable_classic_tz_catalog",
+      "schema": "sales_db",
+      "fq_schema": "stable_classic_tz_catalog.sales_db",
+      "principal": "team_sales",
+      "privilege": "MODIFY",
+      "raw_table_count": 2,
+      "raw_tables": [
+        "leads",
+        "opportunities"
+      ],
+      "known_table_count": 7,
+      "coverage_pct": 28.6,
+      "over_grant_count": 5,
+      "over_grant_tables": [
+        "accounts",
+        "customer_profiles",
+        "employees",
+        "product_holdings",
+        "transactions"
+      ],
+      "already_schema_level": false,
+      "with_grant_option": false,
+      "tier": "RISKY",
+      "recommended": true,
+      "suggested_grant": "GRANT MODIFY ON SCHEMA stable_classic_tz_catalog.sales_db TO `team_sales`;"
+    },
+    {
+      "catalog": "stable_classic_tz_catalog",
+      "schema": "sales_db",
+      "fq_schema": "stable_classic_tz_catalog.sales_db",
+      "principal": "team_sales",
+      "privilege": "SELECT",
+      "raw_table_count": 5,
+      "raw_tables": [
+        "accounts",
+        "customer_profiles",
+        "leads",
+        "opportunities",
+        "product_holdings"
+      ],
+      "known_table_count": 7,
+      "coverage_pct": 71.4,
+      "over_grant_count": 2,
+      "over_grant_tables": [
+        "employees",
+        "transactions"
+      ],
+      "already_schema_level": false,
+      "with_grant_option": false,
+      "tier": "RISKY",
+      "recommended": true,
+      "suggested_grant": "GRANT SELECT ON SCHEMA stable_classic_tz_catalog.sales_db TO `team_sales`;"
+    },
+    {
+      "catalog": "stable_classic_tz_catalog",
+      "schema": "sales_db",
+      "fq_schema": "stable_classic_tz_catalog.sales_db",
+      "principal": "team_wealth_mgmt",
+      "privilege": "SELECT",
+      "raw_table_count": 3,
+      "raw_tables": [
+        "accounts",
+        "customer_profiles",
+        "product_holdings"
+      ],
+      "known_table_count": 7,
+      "coverage_pct": 42.9,
+      "over_grant_count": 4,
+      "over_grant_tables": [
+        "employees",
+        "leads",
+        "opportunities",
+        "transactions"
+      ],
+      "already_schema_level": false,
+      "with_grant_option": false,
+      "tier": "RISKY",
+      "recommended": true,
+      "suggested_grant": "GRANT SELECT ON SCHEMA stable_classic_tz_catalog.sales_db TO `team_wealth_mgmt`;"
+    },
+    {
+      "catalog": "stable_classic_tz_catalog",
+      "schema": "team01_retail_banking",
+      "fq_schema": "stable_classic_tz_catalog.team01_retail_banking",
+      "principal": "team_retail_banking",
+      "privilege": "SELECT",
+      "raw_table_count": 3,
+      "raw_tables": [
+        "credit_cards",
+        "customer_accounts",
+        "loan_applications"
+      ],
+      "known_table_count": 3,
+      "coverage_pct": 100.0,
+      "over_grant_count": 0,
+      "over_grant_tables": [],
+      "already_schema_level": true,
+      "with_grant_option": false,
+      "tier": "REDUNDANT",
+      "recommended": false,
+      "suggested_grant": "GRANT SELECT ON SCHEMA stable_classic_tz_catalog.team01_retail_banking TO `team_retail_banking`;"
+    }
+  ]
+}
