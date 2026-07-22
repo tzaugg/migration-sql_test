@@ -1,0 +1,19 @@
+fq_schema,principal,privilege,tier,recommended,raw_table_count,known_table_count,coverage_pct,over_grant_count,over_grant_tables,suggested_grant
+stable_classic_tz_catalog.finance_db,svc-aml-engine,SELECT,RISKY,True,3,6,50.0,3,bond_positions; fx_positions; wire_transfers,GRANT SELECT ON SCHEMA stable_classic_tz_catalog.finance_db TO `svc-aml-engine`;
+stable_classic_tz_catalog.finance_db,svc-etl-finance-prod,MODIFY,RISKY,False,1,6,16.7,5,accounts; bond_positions; employees; fx_positions; wire_transfers,GRANT MODIFY ON SCHEMA stable_classic_tz_catalog.finance_db TO `svc-etl-finance-prod`;
+stable_classic_tz_catalog.finance_db,svc-etl-finance-prod,SELECT,RISKY,False,1,6,16.7,5,accounts; bond_positions; employees; fx_positions; wire_transfers,GRANT SELECT ON SCHEMA stable_classic_tz_catalog.finance_db TO `svc-etl-finance-prod`;
+stable_classic_tz_catalog.finance_db,svc-rpt-finance-prod,MODIFY,RISKY,False,1,6,16.7,5,accounts; bond_positions; employees; fx_positions; wire_transfers,GRANT MODIFY ON SCHEMA stable_classic_tz_catalog.finance_db TO `svc-rpt-finance-prod`;
+stable_classic_tz_catalog.finance_db,svc-rpt-finance-prod,SELECT,RISKY,False,1,6,16.7,5,accounts; bond_positions; employees; fx_positions; wire_transfers,GRANT SELECT ON SCHEMA stable_classic_tz_catalog.finance_db TO `svc-rpt-finance-prod`;
+stable_classic_tz_catalog.finance_db,team_compliance,SELECT,REDUNDANT,False,5,6,83.3,1,bond_positions,GRANT SELECT ON SCHEMA stable_classic_tz_catalog.finance_db TO `team_compliance`;
+stable_classic_tz_catalog.finance_db,team_finance,MODIFY,RISKY,False,1,6,16.7,5,accounts; bond_positions; employees; fx_positions; wire_transfers,GRANT MODIFY ON SCHEMA stable_classic_tz_catalog.finance_db TO `team_finance`;
+stable_classic_tz_catalog.finance_db,team_finance,SELECT,RISKY,True,3,6,50.0,3,accounts; bond_positions; employees,GRANT SELECT ON SCHEMA stable_classic_tz_catalog.finance_db TO `team_finance`;
+stable_classic_tz_catalog.finance_db,team_treasury,SELECT,RISKY,True,2,6,33.3,4,accounts; employees; transactions; wire_transfers,GRANT SELECT ON SCHEMA stable_classic_tz_catalog.finance_db TO `team_treasury`;
+stable_classic_tz_catalog.finance_db,team_wealth_mgmt,SELECT,RISKY,True,2,6,33.3,4,accounts; employees; transactions; wire_transfers,GRANT SELECT ON SCHEMA stable_classic_tz_catalog.finance_db TO `team_wealth_mgmt`;
+stable_classic_tz_catalog.hr_db,svc-aml-engine,SELECT,SAFE,True,3,3,100.0,0,,GRANT SELECT ON SCHEMA stable_classic_tz_catalog.hr_db TO `svc-aml-engine`;
+stable_classic_tz_catalog.hr_db,team_compliance,SELECT,SAFE,True,3,3,100.0,0,,GRANT SELECT ON SCHEMA stable_classic_tz_catalog.hr_db TO `team_compliance`;
+stable_classic_tz_catalog.sales_db,svc-aml-engine,SELECT,SAFE,True,3,3,100.0,0,,GRANT SELECT ON SCHEMA stable_classic_tz_catalog.sales_db TO `svc-aml-engine`;
+stable_classic_tz_catalog.sales_db,team_compliance,SELECT,SAFE,True,3,3,100.0,0,,GRANT SELECT ON SCHEMA stable_classic_tz_catalog.sales_db TO `team_compliance`;
+stable_classic_tz_catalog.team01_retail_banking,rb_admin,SELECT,REDUNDANT,False,3,3,100.0,0,,GRANT SELECT ON SCHEMA stable_classic_tz_catalog.team01_retail_banking TO `rb_admin`;
+stable_classic_tz_catalog.team01_retail_banking,rb_analyst,SELECT,REDUNDANT,False,3,3,100.0,0,,GRANT SELECT ON SCHEMA stable_classic_tz_catalog.team01_retail_banking TO `rb_analyst`;
+stable_classic_tz_catalog.team01_retail_banking,rb_manager,SELECT,REDUNDANT,False,3,3,100.0,0,,GRANT SELECT ON SCHEMA stable_classic_tz_catalog.team01_retail_banking TO `rb_manager`;
+stable_classic_tz_catalog.team01_retail_banking,team_retail_banking,SELECT,REDUNDANT,False,3,3,100.0,0,,GRANT SELECT ON SCHEMA stable_classic_tz_catalog.team01_retail_banking TO `team_retail_banking`;
