@@ -1,0 +1,118 @@
+2026-07-23 20:02:56 [INFO ] ranger_to_uc - ============================================================
+2026-07-23 20:02:56 [INFO ] ranger_to_uc - RANGER TO UNITY CATALOG MIGRATION
+2026-07-23 20:02:56 [INFO ] ranger_to_uc - ============================================================
+2026-07-23 20:02:56 [INFO ] ranger_to_uc - Using RANGER_SVC_USER/RANGER_SVC_PASS env vars
+2026-07-23 20:02:56 [INFO ] ranger_to_uc - Connecting to Ranger: http://172.31.23.121:6080
+2026-07-23 20:02:56 [INFO ] lib.ranger_client - Testing connection to http://172.31.23.121:6080
+2026-07-23 20:02:56 [DEBUG] lib.ranger_client - GET http://172.31.23.121:6080/service/public/v2/api/servicedef params=None
+2026-07-23 20:02:56 [DEBUG] urllib3.connectionpool - Starting new HTTP connection (1): 172.31.23.121:6080
+2026-07-23 20:02:56 [DEBUG] urllib3.connectionpool - http://172.31.23.121:6080 "GET /service/public/v2/api/servicedef HTTP/1.1" 200 None
+2026-07-23 20:02:56 [INFO ] lib.ranger_client - Connection successful
+2026-07-23 20:02:56 [INFO ] ranger_to_uc - Connected to Ranger successfully
+2026-07-23 20:02:56 [INFO ] ranger_to_uc - Reading scope file: /tmp/scope_wave_wave_ddl_08.txt
+2026-07-23 20:02:56 [INFO ] lib.ranger_client - Fetching Hive policies for service 'hive_demo'
+2026-07-23 20:02:56 [DEBUG] lib.ranger_client - GET http://172.31.23.121:6080/service/public/v2/api/policy params={'serviceName': 'hive_demo'}
+2026-07-23 20:02:56 [DEBUG] urllib3.connectionpool - http://172.31.23.121:6080 "GET /service/public/v2/api/policy?serviceName=hive_demo HTTP/1.1" 200 None
+2026-07-23 20:02:56 [INFO ] lib.ranger_client - Fetched 180 Hive policies
+2026-07-23 20:02:56 [INFO ] lib.ranger_client - Found 17 unique databases in Ranger
+2026-07-23 20:02:56 [INFO ] ranger_to_uc - Ranger reports 17 databases total
+2026-07-23 20:02:56 [INFO ] lib.scope_resolver - Read 2 scope entries from /tmp/scope_wave_wave_ddl_08.txt
+2026-07-23 20:02:56 [INFO ] lib.scope_resolver - Scope: db | db=2 entries group=0 entries user=0 entries policy=0 entries
+2026-07-23 20:02:56 [INFO ] lib.scope_resolver - db scope resolved: 2 databases
+2026-07-23 20:02:56 [INFO ] ranger_to_uc - Scope mode: db
+2026-07-23 20:02:56 [INFO ] ranger_to_uc -   Resolved DBs (pre-filter): 2
+2026-07-23 20:02:56 [INFO ] ranger_to_uc - Fetching Hive policies from service 'hive_demo'...
+2026-07-23 20:02:56 [INFO ] lib.ranger_client - Fetching Hive policies for service 'hive_demo'
+2026-07-23 20:02:56 [DEBUG] lib.ranger_client - GET http://172.31.23.121:6080/service/public/v2/api/policy params={'serviceName': 'hive_demo'}
+2026-07-23 20:02:56 [DEBUG] urllib3.connectionpool - http://172.31.23.121:6080 "GET /service/public/v2/api/policy?serviceName=hive_demo HTTP/1.1" 200 None
+2026-07-23 20:02:56 [INFO ] lib.ranger_client - Fetched 180 Hive policies
+2026-07-23 20:02:56 [INFO ] ranger_to_uc - Fetched 180 Hive policies
+2026-07-23 20:02:56 [INFO ] ranger_to_uc - Fetching HDFS policies from service 'hdfs_demo'...
+2026-07-23 20:02:56 [INFO ] lib.ranger_client - Fetching HDFS policies for service 'hdfs_demo'
+2026-07-23 20:02:56 [DEBUG] lib.ranger_client - GET http://172.31.23.121:6080/service/public/v2/api/policy params={'serviceName': 'hdfs_demo'}
+2026-07-23 20:02:56 [DEBUG] urllib3.connectionpool - http://172.31.23.121:6080 "GET /service/public/v2/api/policy?serviceName=hdfs_demo HTTP/1.1" 200 None
+2026-07-23 20:02:56 [INFO ] lib.ranger_client - Fetched 34 HDFS policies
+2026-07-23 20:02:56 [INFO ] ranger_to_uc - Fetched 34 HDFS policies
+2026-07-23 20:02:56 [INFO ] ranger_to_uc - Fetching tag data from service 'tags_demo'...
+2026-07-23 20:02:56 [INFO ] lib.ranger_client - Fetching tag policies for service 'tags_demo'
+2026-07-23 20:02:56 [DEBUG] lib.ranger_client - GET http://172.31.23.121:6080/service/public/v2/api/policy params={'serviceName': 'tags_demo'}
+2026-07-23 20:02:56 [DEBUG] urllib3.connectionpool - http://172.31.23.121:6080 "GET /service/public/v2/api/policy?serviceName=tags_demo HTTP/1.1" 200 None
+2026-07-23 20:02:56 [INFO ] lib.ranger_client - Fetched 0 tag policies
+2026-07-23 20:02:56 [INFO ] lib.ranger_client - Fetching tag definitions
+2026-07-23 20:02:56 [DEBUG] lib.ranger_client - GET http://172.31.23.121:6080/service/tags/tagdefs params=None
+2026-07-23 20:02:56 [DEBUG] urllib3.connectionpool - http://172.31.23.121:6080 "GET /service/tags/tagdefs HTTP/1.1" 200 None
+2026-07-23 20:02:56 [INFO ] ranger_to_uc - Fetched 0 tag policies, 24 tag definitions
+2026-07-23 20:02:56 [INFO ] ranger_to_uc - Fetching tag-to-resource mappings (ServiceTags)...
+2026-07-23 20:02:56 [INFO ] lib.ranger_client - Fetching ServiceTags for 'hive_demo' (tag-to-resource mappings)
+2026-07-23 20:02:56 [DEBUG] lib.ranger_client - GET http://172.31.23.121:6080/service/tags/download/hive_demo params=None
+2026-07-23 20:02:56 [DEBUG] urllib3.connectionpool - http://172.31.23.121:6080 "GET /service/tags/download/hive_demo HTTP/1.1" 200 None
+2026-07-23 20:02:56 [INFO ] lib.ranger_client - ServiceTags: tagVersion=213, 144 resources, 22 tags, mappings=yes
+2026-07-23 20:02:56 [INFO ] lib.tag_resolver - Tag resolver built: 22 tags -> 212 resource mappings
+2026-07-23 20:02:56 [DEBUG] lib.tag_resolver -   APAC_DATA -> ['team02_wealth_mgmt.client_portfolios', 'team02_wealth_mgmt.trade_orders', 'team05_treasury.cash_positions', 'team05_treasury.fx_trades', 'team09_market_risk.limit_breaches']
+2026-07-23 20:02:56 [DEBUG] lib.tag_resolver -   CBAT_APAC_COUNTRY -> ['team05_treasury.fx_trades', 'team06_operations.payment_processing', 'team09_market_risk.limit_breaches']
+2026-07-23 20:02:56 [DEBUG] lib.tag_resolver -   CBAT_COUNTRY_GB -> ['team02_wealth_mgmt.client_profiles']
+2026-07-23 20:02:56 [DEBUG] lib.tag_resolver -   CBAT_COUNTRY_JP -> ['team05_treasury.fx_trades']
+2026-07-23 20:02:56 [DEBUG] lib.tag_resolver -   CBAT_COUNTRY_US -> ['team01_retail_banking.loan_applications', 'team04_compliance.kyc_records']
+2026-07-23 20:02:56 [DEBUG] lib.tag_resolver -   CBAT_EMEA_COUNTRY -> ['team03_risk_analytics.counterparty_exposure', 'team06_operations.settlement_instructions']
+2026-07-23 20:02:56 [DEBUG] lib.tag_resolver -   CBAT_EU_COUNTRY -> ['team02_wealth_mgmt.client_profiles', 'team10_corporate_banking.corporate_clients', 'team04_compliance.sanctions_screening']
+2026-07-23 20:02:56 [DEBUG] lib.tag_resolver -   CBAT_LATAM_COUNTRY -> ['team10_corporate_banking.syndicated_loans', 'team10_corporate_banking.deal_pipeline']
+2026-07-23 20:02:56 [DEBUG] lib.tag_resolver -   CBAT_NAM_COUNTRY -> ['team01_retail_banking.customer_accounts', 'team01_retail_banking.transactions', 'team06_operations.nostro_accounts', 'sales_db.customers']
+2026-07-23 20:02:56 [DEBUG] lib.tag_resolver -   CONFIDENTIAL -> ['team01_retail_banking.loan_applications', 'team02_wealth_mgmt.client_portfolios', 'team02_wealth_mgmt.trade_orders', 'team03_risk_analytics.stress_test_results', 'team04_compliance.aml_alerts', 'team05_treasury.fx_trades', 'team06_operations.trade_settlements', 'team06_operations.exception_queue', 'team08_credit_risk.credit_applications', 'team10_corporate_banking.corporate_clients', 'team10_corporate_banking.deal_pipeline', 'hr_db.employees.ssn', 'hr_db.employees.salary', 'hr_db.payroll', 'hr_db.payroll.salary', 'finance_db.accounts.balance', 'finance_db.transactions.amount']
+2026-07-23 20:02:56 [DEBUG] lib.tag_resolver -   EMEA_RESIDENCY -> ['team02_wealth_mgmt.client_profiles', 'team10_corporate_banking.corporate_clients']
+2026-07-23 20:02:56 [DEBUG] lib.tag_resolver -   EU_DATA -> ['team01_retail_banking.customer_accounts', 'team02_wealth_mgmt.client_profiles', 'team10_corporate_banking.corporate_clients']
+2026-07-23 20:02:56 [DEBUG] lib.tag_resolver -   FINANCIAL -> ['team01_retail_banking.customer_accounts.balance', 'team01_retail_banking.transactions.amount', 'team01_retail_banking.loan_applications.amount_requested', 'team01_retail_banking.credit_cards.credit_limit', 'team01_retail_banking.credit_cards.current_balance', 'team01_retail_banking.branch_performance.total_deposits', 'team01_retail_banking.branch_performance.total_loans', 'team02_wealth_mgmt.client_portfolios.total_value', 'team02_wealth_mgmt.holdings.cost_basis', 'team02_wealth_mgmt.holdings.market_value', 'team02_wealth_mgmt.trade_orders.price', 'team02_wealth_mgmt.client_profiles.annual_income', 'team02_wealth_mgmt.client_profiles.net_worth', 'team02_wealth_mgmt.fee_schedules.amount', 'team03_risk_analytics.market_data.high', 'team03_risk_analytics.market_data.low', 'team03_risk_analytics.market_data.price', 'team03_risk_analytics.market_data.close_price', 'team03_risk_analytics.market_data.open_price', 'team03_risk_analytics.stress_test_results.expected_loss', 'team03_risk_analytics.stress_test_results.pnl_impact', 'team03_risk_analytics.counterparty_exposure.limit_amount', 'team03_risk_analytics.counterparty_exposure.exposure_amount', 'team03_risk_analytics.counterparty_exposure.collateral_value', 'team03_risk_analytics.counterparty_exposure.net_exposure', 'team03_risk_analytics.var_reports.var_10day', 'team03_risk_analytics.var_reports.var_1day', 'team04_compliance.suspicious_activity.amount', 'team05_treasury.cash_positions.amount', 'team05_treasury.fx_trades.buy_amount', 'team05_treasury.fx_trades.rate', 'team05_treasury.fx_trades.sell_amount', 'team05_treasury.liquidity_forecasts.projected_inflow', 'team05_treasury.liquidity_forecasts.projected_outflow', 'team05_treasury.liquidity_forecasts.net_position', 'team05_treasury.interest_rate_positions.notional', 'team06_operations.trade_settlements.amount', 'team06_operations.payment_processing.amount', 'team06_operations.nostro_accounts.balance', 'team08_credit_risk.credit_applications.amount', 'team08_credit_risk.default_history.amount_outstanding', 'team08_credit_risk.default_history.recovery_amount', 'team08_credit_risk.exposure_at_default.expected_loss', 'team08_credit_risk.exposure_at_default.total_ead', 'team08_credit_risk.provision_calculations.ecl_provision', 'team08_credit_risk.provision_calculations.gross_carrying', 'team09_market_risk.scenario_analysis.pnl_impact', 'team09_market_risk.limit_breaches.actual_value', 'team09_market_risk.limit_breaches.limit_value', 'team09_market_risk.historical_var.expected_shortfall', 'team09_market_risk.historical_var.var_99', 'team09_market_risk.historical_var.var_95', 'team10_corporate_banking.corporate_clients.revenue', 'team10_corporate_banking.syndicated_loans.facility_amount', 'team10_corporate_banking.syndicated_loans.drawn_amount', 'team10_corporate_banking.credit_facilities.committed_amount', 'team10_corporate_banking.credit_facilities.utilized_amount', 'team10_corporate_banking.deal_pipeline.amount', 'hr_db.payroll.salary', 'finance_db.accounts', 'finance_db.accounts.balance', 'finance_db.transactions', 'finance_db.transactions.tax_id', 'finance_db.transactions.amount', 'finance_db.transactions.account_id', 'sales_db.orders', 'sales_db.orders.total_amount', 'sales_db.accounts']
+2026-07-23 20:02:56 [DEBUG] lib.tag_resolver -   GDPR -> ['team01_retail_banking.customer_accounts', 'team01_retail_banking.transactions', 'team01_retail_banking.loan_applications', 'team01_retail_banking.credit_cards', 'team01_retail_banking.branch_performance', 'team02_wealth_mgmt.client_portfolios', 'team02_wealth_mgmt.holdings', 'team02_wealth_mgmt.trade_orders', 'team02_wealth_mgmt.client_profiles', 'team03_risk_analytics.market_data', 'team03_risk_analytics.stress_test_results', 'team03_risk_analytics.counterparty_exposure', 'team04_compliance.aml_alerts', 'team04_compliance.kyc_records', 'team04_compliance.suspicious_activity', 'team05_treasury.cash_positions', 'team05_treasury.fx_trades', 'team05_treasury.liquidity_forecasts', 'team06_operations.trade_settlements', 'team06_operations.payment_processing', 'team06_operations.nostro_accounts', 'team08_credit_risk.credit_applications', 'team08_credit_risk.default_history', 'team09_market_risk.limit_breaches', 'team10_corporate_banking.corporate_clients', 'team10_corporate_banking.syndicated_loans', 'team10_corporate_banking.deal_pipeline', 'hr_db.employees', 'hr_db.employees.ssn', 'hr_db.employees.email', 'hr_db.employees.first_name', 'hr_db.employees.last_name', 'finance_db.transactions', 'sales_db.customers', 'sales_db.customers.contact_email', 'sales_db.customers.email', 'sales_db.customers.contact_name', 'sales_db.customer_profiles', 'sales_db.customer_profiles.email']
+2026-07-23 20:02:56 [DEBUG] lib.tag_resolver -   INTERNAL -> ['team07_data_platform.pipeline_runs', 'team07_data_platform.schema_registry', 'team07_data_platform.lineage_edges', 'analytics_db.events', 'analytics_db.user_dims', 'data_eng_db.pipeline_runs']
+2026-07-23 20:02:56 [DEBUG] lib.tag_resolver -   LATAM_RESIDENCY -> ['team10_corporate_banking.syndicated_loans', 'team10_corporate_banking.deal_pipeline']
+2026-07-23 20:02:56 [DEBUG] lib.tag_resolver -   NAM_RESIDENCY -> ['team01_retail_banking.customer_accounts', 'team01_retail_banking.transactions']
+2026-07-23 20:02:56 [DEBUG] lib.tag_resolver -   PCI -> ['team01_retail_banking.credit_cards.card_number', 'team06_operations.payment_processing.payer_account', 'team06_operations.payment_processing.payee_account', 'finance_db.transactions.account_number']
+2026-07-23 20:02:56 [DEBUG] lib.tag_resolver -   PHI -> ['team04_compliance.aml_alerts', 'team04_compliance.kyc_records']
+2026-07-23 20:02:56 [DEBUG] lib.tag_resolver -   PII -> ['team01_retail_banking.customer_accounts.email', 'team01_retail_banking.customer_accounts.ssn', 'team01_retail_banking.customer_accounts.customer_name', 'team01_retail_banking.customer_accounts.phone', 'team01_retail_banking.loan_applications.credit_score', 'team01_retail_banking.loan_applications.income', 'team02_wealth_mgmt.client_profiles.ssn', 'team02_wealth_mgmt.client_profiles.tax_id', 'team02_wealth_mgmt.client_profiles.dob', 'team02_wealth_mgmt.client_profiles.address', 'team02_wealth_mgmt.client_profiles.full_name', 'team02_wealth_mgmt.client_profiles.phone', 'team04_compliance.aml_alerts.customer_id', 'team04_compliance.kyc_records.customer_id', 'team04_compliance.suspicious_activity.customer_id', 'team08_credit_risk.credit_applications.credit_score', 'team08_credit_risk.credit_applications.income', 'team10_corporate_banking.corporate_clients.tax_id', 'hr_db.employees.ssn', 'hr_db.employees.email', 'hr_db.employees.first_name', 'hr_db.employees.last_name', 'finance_db.accounts', 'finance_db.accounts.customer_id', 'finance_db.transactions.tax_id', 'finance_db.transactions.account_id', 'sales_db.customers', 'sales_db.customers.contact_email', 'sales_db.customers.email', 'sales_db.customers.contact_name', 'sales_db.customer_profiles', 'sales_db.customer_profiles.dob', 'sales_db.customer_profiles.email', 'analytics_db.user_dims.dob', 'data_eng_db.pipeline_runs.owner', 'team08_credit_risk.credit_applications.ssn']
+2026-07-23 20:02:56 [DEBUG] lib.tag_resolver -   RESTRICTED -> ['team04_compliance.suspicious_activity', 'team06_operations.payment_processing', 'hr_db.employees', 'hr_db.payroll']
+2026-07-23 20:02:56 [DEBUG] lib.tag_resolver -   US_CITIZEN_ONLY -> ['team01_retail_banking.loan_applications', 'team04_compliance.aml_alerts', 'team04_compliance.kyc_records', 'team04_compliance.suspicious_activity']
+2026-07-23 20:02:56 [INFO ] ranger_to_uc - Filtering policies by scope...
+2026-07-23 20:02:56 [INFO ] lib.scope_resolver - Scope filter: 40 in-scope, 140 out-of-scope
+2026-07-23 20:02:56 [INFO ] ranger_to_uc - In scope: 40 | Out of scope: 140 (skipped)
+2026-07-23 20:02:56 [INFO ] ranger_to_uc - Resolved databases (post-filter): 4 -> finance_db, hr_db, sales_db, team01_retail_banking
+2026-07-23 20:02:56 [INFO ] ranger_to_uc - Parsing policies...
+2026-07-23 20:02:56 [INFO ] ranger_to_uc - Parsed: access=11 masking=14 rls=7 deny=4 wildcard=1 svc_id=0
+2026-07-23 20:02:56 [INFO ] ranger_to_uc - Principals: 8 users, 14 groups, 0 service IDs
+2026-07-23 20:02:56 [INFO ] ranger_to_uc - Modernization hints: 5 row filter(s) flagged for post-migration ABAC modernization (see warnings.txt)
+2026-07-23 20:02:56 [INFO ] lib.deny_handler - Deny analysis: 2 simple, 2 column-level, 0 conditional
+2026-07-23 20:02:56 [INFO ] ranger_to_uc - Deny breakdown: 2 simple revokes, 2 column-level, 0 conditional
+2026-07-23 20:02:56 [INFO ] lib.hdfs_resolver - HDFS analysis: 0 mapped, 33 orphan out of 34 total
+2026-07-23 20:02:56 [INFO ] ranger_to_uc - HDFS: 0 mapped to Hive databases, 33 orphan
+2026-07-23 20:02:56 [INFO ] ranger_to_uc - No --catalog-mapping provided; routing all databases to default catalog 'stable_classic_tz_catalog'
+2026-07-23 20:02:56 [INFO ] ranger_to_uc - Coalescing: 8 roll-up(s) recommended across 3 schema(s), collapsing 22 table grants (SAFE=4 REVIEW=0 RISKY=4)
+2026-07-23 20:02:56 [INFO ] ranger_to_uc - Generated USE CATALOG/SCHEMA grants for 18 principals
+2026-07-23 20:02:56 [INFO ] lib.uc_generator - Auto-deduplicated 16 redundant table-level grants
+2026-07-23 20:02:56 [INFO ] ranger_to_uc - Detected 5 potential privilege inheritance overlaps (see warnings)
+2026-07-23 20:02:56 [INFO ] ranger_to_uc - 
+2026-07-23 20:02:56 [INFO ] ranger_to_uc - ============================================================
+2026-07-23 20:02:56 [INFO ] ranger_to_uc - MIGRATION SUMMARY
+2026-07-23 20:02:56 [INFO ] ranger_to_uc - ============================================================
+2026-07-23 20:02:56 [INFO ] ranger_to_uc -   Scope mode:   db
+2026-07-23 20:02:56 [INFO ] ranger_to_uc -   Policy mode:  rls
+2026-07-23 20:02:56 [INFO ] ranger_to_uc -   Databases:    4
+2026-07-23 20:02:56 [INFO ] ranger_to_uc -   Grants:       13
+2026-07-23 20:02:56 [INFO ] ranger_to_uc -   Revokes:      4
+2026-07-23 20:02:56 [INFO ] ranger_to_uc -   Masks:        14
+2026-07-23 20:02:56 [INFO ] ranger_to_uc -   Row filters:  7
+2026-07-23 20:02:56 [INFO ] ranger_to_uc -   Tags:         0 policies, unresolved (manual)
+2026-07-23 20:02:56 [INFO ] ranger_to_uc -   Warnings:     43
+2026-07-23 20:02:56 [INFO ] ranger_to_uc -   Output files: 10
+2026-07-23 20:02:56 [INFO ] ranger_to_uc -   Elapsed:      0.2s
+2026-07-23 20:02:56 [INFO ] ranger_to_uc - Wrote: /tmp/ranger_migration/wave_ddl_08/_coalesce_recommendations.csv
+2026-07-23 20:02:56 [INFO ] ranger_to_uc - Wrote: /tmp/ranger_migration/wave_ddl_08/_coalesce_recommendations.json
+2026-07-23 20:02:56 [INFO ] ranger_to_uc - Wrote: /tmp/ranger_migration/wave_ddl_08/_coalesce_recommendations.txt
+2026-07-23 20:02:56 [INFO ] ranger_to_uc - Wrote: /tmp/ranger_migration/wave_ddl_08/_hdfs_orphans.txt
+2026-07-23 20:02:56 [INFO ] ranger_to_uc - Wrote: /tmp/ranger_migration/wave_ddl_08/_schema_grants_suggested.sql
+2026-07-23 20:02:56 [INFO ] ranger_to_uc - Wrote: /tmp/ranger_migration/wave_ddl_08/_use_grants.sql
+2026-07-23 20:02:56 [INFO ] ranger_to_uc - Wrote: /tmp/ranger_migration/wave_ddl_08/stable_classic_tz_catalog/finance_db.sql
+2026-07-23 20:02:56 [INFO ] ranger_to_uc - Wrote: /tmp/ranger_migration/wave_ddl_08/stable_classic_tz_catalog/hr_db.sql
+2026-07-23 20:02:56 [INFO ] ranger_to_uc - Wrote: /tmp/ranger_migration/wave_ddl_08/stable_classic_tz_catalog/sales_db.sql
+2026-07-23 20:02:56 [INFO ] ranger_to_uc - Wrote: /tmp/ranger_migration/wave_ddl_08/stable_classic_tz_catalog/team01_retail_banking.sql
+2026-07-23 20:02:56 [INFO ] ranger_to_uc - Wrote: /tmp/ranger_migration/wave_ddl_08/report.json
+2026-07-23 20:02:56 [INFO ] ranger_to_uc - Wrote: /tmp/ranger_migration/wave_ddl_08/warnings.txt
+2026-07-23 20:02:56 [INFO ] ranger_to_uc - 
+2026-07-23 20:02:56 [INFO ] ranger_to_uc - Exit code: 1
