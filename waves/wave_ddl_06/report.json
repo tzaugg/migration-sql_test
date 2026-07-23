@@ -1,0 +1,99 @@
+{
+  "status": "partial",
+  "exit_code": 1,
+  "generated_at": "2026-07-23T19:24:34.998966",
+  "elapsed_seconds": 0.29,
+  "ranger_url": "http://172.31.23.121:6080",
+  "uc_catalog": "stable_classic_tz_catalog",
+  "scope": {
+    "mode": "db",
+    "db": {
+      "all": false,
+      "values": [
+        "finance_db",
+        "team01_retail_banking"
+      ]
+    },
+    "group": null,
+    "user": null,
+    "policy": null,
+    "resolved_databases": [
+      "finance_db",
+      "team01_retail_banking"
+    ]
+  },
+  "databases_processed": [
+    "finance_db",
+    "hr_db",
+    "sales_db",
+    "team01_retail_banking"
+  ],
+  "counts": {
+    "grants": 13,
+    "revokes": 4,
+    "masks": 14,
+    "row_filters": 7,
+    "tags": 0,
+    "skipped": 0,
+    "warnings": 43,
+    "coalesce_suggestions": 8
+  },
+  "warnings": [
+    "WARNING: policy 'rls_residency_gdpr_default__team01_retail_banking__customer_accounts' references principal 'public': Ranger 'public' group means all authenticated users. In UC, granting to a group named 'public' grants to ALL users in the Databricks account. Verify this is intended.",
+    "WARNING: policy 'rls_residency_gdpr_default__team01_retail_banking__transactions' references principal 'public': Ranger 'public' group means all authenticated users. In UC, granting to a group named 'public' grants to ALL users in the Databricks account. Verify this is intended.",
+    "WARNING: policy 'rls_residency_gdpr_default__team01_retail_banking__credit_cards' references principal 'public': Ranger 'public' group means all authenticated users. In UC, granting to a group named 'public' grants to ALL users in the Databricks account. Verify this is intended.",
+    "WARNING: policy 'rls_residency_gdpr_default__team01_retail_banking__branch_performance' references principal 'public': Ranger 'public' group means all authenticated users. In UC, granting to a group named 'public' grants to ALL users in the Databricks account. Verify this is intended.",
+    "WARNING: policy 'custwarn_deny_udf_finance_db' has denyExceptions for [svc-etl-finance-prod, svc-pci-auditor, team_finance]. These principals are exempted from the deny in Ranger but UC has no 'REVOKE \u2026 EXCEPT'. Manual review required.",
+    "WARNING: policy 'custwarn_deny_udf_finance_db' references principal 'public': Ranger 'public' group means all authenticated users. In UC, granting to a group named 'public' grants to ALL users in the Databricks account. Verify this is intended.",
+    "Modernization hint: row filter on team01_retail_banking.customer_accounts (policy 'rls_residency_gdpr_default__team01_retail_banking__customer_accounts') matches a geo/regional predicate on column(s) region (literal values include EU, NAM). After migration completes, consider consolidating per-table filters into a single lookup-table-driven ABAC policy. See Pattern 1 in DATABRICKS_ABAC_REFERENCE.md and the starter SQL in examples/lookup_table_rls_template.sql.",
+    "Modernization hint: row filter on team01_retail_banking.transactions (policy 'rls_residency_gdpr_default__team01_retail_banking__transactions') matches a geo/regional predicate on column(s) region (literal values include EU, NAM). After migration completes, consider consolidating per-table filters into a single lookup-table-driven ABAC policy. See Pattern 1 in DATABRICKS_ABAC_REFERENCE.md and the starter SQL in examples/lookup_table_rls_template.sql.",
+    "Modernization hint: row filter on team01_retail_banking.credit_cards (policy 'rls_residency_gdpr_default__team01_retail_banking__credit_cards') matches a geo/regional predicate on column(s) region (literal values include EU, NAM). After migration completes, consider consolidating per-table filters into a single lookup-table-driven ABAC policy. See Pattern 1 in DATABRICKS_ABAC_REFERENCE.md and the starter SQL in examples/lookup_table_rls_template.sql.",
+    "Modernization hint: row filter on team01_retail_banking.branch_performance (policy 'rls_residency_gdpr_default__team01_retail_banking__branch_performance') matches a geo/regional predicate on column(s) region (literal values include EU, NAM). After migration completes, consider consolidating per-table filters into a single lookup-table-driven ABAC policy. See Pattern 1 in DATABRICKS_ABAC_REFERENCE.md and the starter SQL in examples/lookup_table_rls_template.sql.",
+    "Modernization hint: row filter on finance_db.transactions (policy 'citi_rls_finance_region') matches a geo/regional predicate on column(s) region (literal values include CA, US). After migration completes, consider consolidating per-table filters into a single lookup-table-driven ABAC policy. See Pattern 1 in DATABRICKS_ABAC_REFERENCE.md and the starter SQL in examples/lookup_table_rls_template.sql.",
+    "Column-level deny 'deny_client_ssn_for_ops' on ssn - UC doesn't support column-level REVOKE. Use column masks or restructure access.",
+    "Column-level deny 'deny_salary_data_broad' on income - UC doesn't support column-level REVOKE. Use column masks or restructure access.",
+    "33 HDFS orphan policies have no matching Hive database. See _hdfs_orphans.txt for the full list.",
+    "Coalescing: 8 schema-level roll-up(s) suggested across 3 schema(s) \u2014 would collapse 22 table grant(s) (SAFE=4, REVIEW=0, RISKY=4). Review _schema_grants_suggested.sql (all commented out) before applying.",
+    "Auto-deduplicated redundant table grant for `rb_admin` on team01_retail_banking (already covered by a broader schema-level grant).",
+    "Auto-deduplicated redundant table grant for `rb_analyst` on team01_retail_banking (already covered by a broader schema-level grant).",
+    "Auto-deduplicated redundant table grant for `rb_manager` on team01_retail_banking (already covered by a broader schema-level grant).",
+    "Auto-deduplicated redundant table grant for `team_compliance` on finance_db (already covered by a broader schema-level grant).",
+    "Auto-deduplicated redundant table grant for `team_retail_banking` on team01_retail_banking (already covered by a broader schema-level grant).",
+    "delegateAdmin on SCHEMA stable_classic_tz_catalog.finance_db for 'team_finance' (policy 'citi_finance_admin') -> converted to ALTER SCHEMA OWNER TO (UC has no WITH GRANT OPTION). UC permits one owner per securable; if multiple principals need admin, use GRANT MANAGE. Review before applying.",
+    "Mask 'citi_mask_finance_account_number' on stable_classic_tz_catalog.finance_db.transactions.account_number: 2 mask items target this column; coalesced into one function with a WHEN branch per item in Ranger policy order (first matching principal wins). Verify precedence.",
+    "Mask 'citi_mask_finance_tax_id' on stable_classic_tz_catalog.finance_db.transactions.tax_id: 2 mask items target this column; coalesced into one function with a WHEN branch per item in Ranger policy order (first matching principal wins). Verify precedence.",
+    "Mask 'citi_mask_finance_tax_id' on stable_classic_tz_catalog.finance_db.transactions.tax_id: Nullify mask (MASK_NULL) declares STRING NULL \u2014 adjust the function return/param type if the column is numeric/date",
+    "Mask 'expr_mask_finance_amount_custom' on stable_classic_tz_catalog.finance_db.transactions.amount: 3 mask items target this column; coalesced into one function with a WHEN branch per item in Ranger policy order (first matching principal wins). Verify precedence.",
+    "Mask 'expr_mask_finance_amount_custom' on stable_classic_tz_catalog.finance_db.transactions.amount: custom Ranger mask (dataMaskType=CUSTOM) emitted verbatim from valueExpr \u2014 it may reference Hive-only UDFs (e.g. mask_show_last_n, mask_hash) that do not exist in Databricks SQL. Verify/rewrite this expression before applying.",
+    "Mask 'expr_mask_finance_amount_custom' on stable_classic_tz_catalog.finance_db.transactions.amount: custom Ranger mask (dataMaskType=CUSTOM) emitted verbatim from valueExpr \u2014 it may reference Hive-only UDFs (e.g. mask_show_last_n, mask_hash) that do not exist in Databricks SQL. Verify/rewrite this expression before applying.",
+    "Mask 'expr_mask_ref_case_acct' on stable_classic_tz_catalog.finance_db.wire_transfers.amount: 2 mask items target this column; coalesced into one function with a WHEN branch per item in Ranger policy order (first matching principal wins). Verify precedence.",
+    "Mask 'expr_mask_ref_case_acct' on stable_classic_tz_catalog.finance_db.wire_transfers.amount: custom Ranger mask (dataMaskType=CUSTOM) emitted verbatim from valueExpr \u2014 it may reference Hive-only UDFs (e.g. mask_show_last_n, mask_hash) that do not exist in Databricks SQL. Verify/rewrite this expression before applying.",
+    "Mask 'archetype_mask_custom_cusip' on stable_classic_tz_catalog.finance_db.bond_positions.cusip: custom Ranger mask (dataMaskType=CUSTOM) emitted verbatim from valueExpr \u2014 it may reference Hive-only UDFs (e.g. mask_show_last_n, mask_hash) that do not exist in Databricks SQL. Verify/rewrite this expression before applying.",
+    "Multiple row filter policies on finance_db.transactions \u2014 merged into a single UC function. Verify filter logic.",
+    "RLS function stable_classic_tz_catalog.finance_db.rls_finance_db_transactions declares parameters region as STRING (Ranger does not provide column type info). Edit the function signature manually if any of these columns are non-string in the target table.",
+    "Multiple row filter policies on finance_db.wire_transfers \u2014 merged into a single UC function. Verify filter logic.",
+    "RLS function stable_classic_tz_catalog.finance_db.rls_finance_db_wire_transfers declares parameters classification_level as STRING (Ranger does not provide column type info). Edit the function signature manually if any of these columns are non-string in the target table.",
+    "Multiple row filter policies on team01_retail_banking.branch_performance \u2014 merged into a single UC function. Verify filter logic.",
+    "RLS function stable_classic_tz_catalog.team01_retail_banking.rls_team01_retail_banking_branch_performance declares parameters region as STRING (Ranger does not provide column type info). Edit the function signature manually if any of these columns are non-string in the target table.",
+    "Multiple row filter policies on team01_retail_banking.credit_cards \u2014 merged into a single UC function. Verify filter logic.",
+    "RLS function stable_classic_tz_catalog.team01_retail_banking.rls_team01_retail_banking_credit_cards declares parameters region as STRING (Ranger does not provide column type info). Edit the function signature manually if any of these columns are non-string in the target table.",
+    "Multiple row filter policies on team01_retail_banking.customer_accounts \u2014 merged into a single UC function. Verify filter logic.",
+    "RLS function stable_classic_tz_catalog.team01_retail_banking.rls_team01_retail_banking_customer_accounts declares parameters region as STRING (Ranger does not provide column type info). Edit the function signature manually if any of these columns are non-string in the target table.",
+    "RLS function stable_classic_tz_catalog.team01_retail_banking.rls_team01_retail_banking_loan_applications declares parameters officer_id as STRING (Ranger does not provide column type info). Edit the function signature manually if any of these columns are non-string in the target table.",
+    "Multiple row filter policies on team01_retail_banking.transactions \u2014 merged into a single UC function. Verify filter logic.",
+    "RLS function stable_classic_tz_catalog.team01_retail_banking.rls_team01_retail_banking_transactions declares parameters region as STRING (Ranger does not provide column type info). Edit the function signature manually if any of these columns are non-string in the target table."
+  ],
+  "errors": [],
+  "output_files": [
+    "_coalesce_recommendations.csv",
+    "_coalesce_recommendations.json",
+    "_coalesce_recommendations.txt",
+    "_hdfs_orphans.txt",
+    "_schema_grants_suggested.sql",
+    "_use_grants.sql",
+    "stable_classic_tz_catalog/finance_db.sql",
+    "stable_classic_tz_catalog/hr_db.sql",
+    "stable_classic_tz_catalog/sales_db.sql",
+    "stable_classic_tz_catalog/team01_retail_banking.sql"
+  ]
+}

@@ -1,0 +1,170 @@
+# ==========================================================
+# SCHEMA-LEVEL COALESCING RECOMMENDATIONS (advisory)
+# Generated: 2026-07-23 19:24:34
+# ==========================================================
+#
+# !! CAVEAT — READ BEFORE TRUSTING ANY 'SAFE' TIER:
+#   Denominator is RANGER-ONLY and may under-count. 'Known tables' counts
+#   only tables that appear in an in-scope Ranger policy; tables that exist
+#   in the live metastore with no Ranger policy are invisible here. Coverage
+#   can therefore be over-stated and a SAFE tier can be a FALSE SAFE (a real
+#   over-grant hidden). Treat SAFE as PROVISIONAL until a live-metastore
+#   cross-check (--metastore-crosscheck, not yet implemented) confirms the
+#   denominator.
+#
+# Groups analyzed:          21
+# Roll-ups recommended:     8 (SAFE=4, REVIEW=0, RISKY=4)
+# Table grants collapsible: 22 -> 8 schema grants
+# Redundant table grants:   6 (already covered by a schema grant)
+
+------------------------------------------------------------
+[RISKY/RECOMMEND] stable_classic_tz_catalog.finance_db | `svc-aml-engine` | SELECT
+  raw grants:       3 tables (1:1)
+  grouped proposal: GRANT SELECT ON SCHEMA stable_classic_tz_catalog.finance_db TO `svc-aml-engine`;
+  reduction:        3 -> 1
+  coverage:         3 / 6 known tables (50.0%)
+  over-grant delta: +3 tables would become newly accessible: bond_positions, fx_positions, wire_transfers
+------------------------------------------------------------
+[RISKY/info] stable_classic_tz_catalog.finance_db | `svc-etl-finance-prod` | MODIFY
+  raw grants:       1 tables (1:1)
+  grouped proposal: GRANT MODIFY ON SCHEMA stable_classic_tz_catalog.finance_db TO `svc-etl-finance-prod`;
+  reduction:        1 -> 1
+  coverage:         1 / 6 known tables (16.7%)
+  over-grant delta: +5 tables would become newly accessible: accounts, bond_positions, employees, fx_positions, wire_transfers
+------------------------------------------------------------
+[RISKY/info] stable_classic_tz_catalog.finance_db | `svc-etl-finance-prod` | SELECT
+  raw grants:       1 tables (1:1)
+  grouped proposal: GRANT SELECT ON SCHEMA stable_classic_tz_catalog.finance_db TO `svc-etl-finance-prod`;
+  reduction:        1 -> 1
+  coverage:         1 / 6 known tables (16.7%)
+  over-grant delta: +5 tables would become newly accessible: accounts, bond_positions, employees, fx_positions, wire_transfers
+------------------------------------------------------------
+[RISKY/info] stable_classic_tz_catalog.finance_db | `svc-rpt-finance-prod` | MODIFY
+  raw grants:       1 tables (1:1)
+  grouped proposal: GRANT MODIFY ON SCHEMA stable_classic_tz_catalog.finance_db TO `svc-rpt-finance-prod`;
+  reduction:        1 -> 1
+  coverage:         1 / 6 known tables (16.7%)
+  over-grant delta: +5 tables would become newly accessible: accounts, bond_positions, employees, fx_positions, wire_transfers
+------------------------------------------------------------
+[RISKY/info] stable_classic_tz_catalog.finance_db | `svc-rpt-finance-prod` | SELECT
+  raw grants:       1 tables (1:1)
+  grouped proposal: GRANT SELECT ON SCHEMA stable_classic_tz_catalog.finance_db TO `svc-rpt-finance-prod`;
+  reduction:        1 -> 1
+  coverage:         1 / 6 known tables (16.7%)
+  over-grant delta: +5 tables would become newly accessible: accounts, bond_positions, employees, fx_positions, wire_transfers
+------------------------------------------------------------
+[REDUNDANT/info] stable_classic_tz_catalog.finance_db | `team_compliance` | SELECT
+  raw grants:       5 tables (1:1)
+  grouped proposal: GRANT SELECT ON SCHEMA stable_classic_tz_catalog.finance_db TO `team_compliance`;
+  note:             principal ALREADY has this privilege at schema level — table grants are redundant.
+  coverage:         5 / 6 known tables (83.3%)
+  over-grant delta: +1 tables would become newly accessible: bond_positions
+------------------------------------------------------------
+[RISKY/info] stable_classic_tz_catalog.finance_db | `team_finance` | MODIFY
+  raw grants:       1 tables (1:1)
+  grouped proposal: GRANT MODIFY ON SCHEMA stable_classic_tz_catalog.finance_db TO `team_finance`;
+  reduction:        1 -> 1
+  coverage:         1 / 6 known tables (16.7%)
+  over-grant delta: +5 tables would become newly accessible: accounts, bond_positions, employees, fx_positions, wire_transfers
+------------------------------------------------------------
+[RISKY/RECOMMEND] stable_classic_tz_catalog.finance_db | `team_finance` | SELECT
+  raw grants:       3 tables (1:1)
+  grouped proposal: GRANT SELECT ON SCHEMA stable_classic_tz_catalog.finance_db TO `team_finance`;
+  reduction:        3 -> 1
+  coverage:         3 / 6 known tables (50.0%)
+  over-grant delta: +3 tables would become newly accessible: accounts, bond_positions, employees
+------------------------------------------------------------
+[RISKY/RECOMMEND] stable_classic_tz_catalog.finance_db | `team_treasury` | SELECT
+  raw grants:       2 tables (1:1)
+  grouped proposal: GRANT SELECT ON SCHEMA stable_classic_tz_catalog.finance_db TO `team_treasury`;
+  reduction:        2 -> 1
+  coverage:         2 / 6 known tables (33.3%)
+  over-grant delta: +4 tables would become newly accessible: accounts, employees, transactions, wire_transfers
+------------------------------------------------------------
+[RISKY/RECOMMEND] stable_classic_tz_catalog.finance_db | `team_wealth_mgmt` | SELECT
+  raw grants:       2 tables (1:1)
+  grouped proposal: GRANT SELECT ON SCHEMA stable_classic_tz_catalog.finance_db TO `team_wealth_mgmt`;
+  reduction:        2 -> 1
+  coverage:         2 / 6 known tables (33.3%)
+  over-grant delta: +4 tables would become newly accessible: accounts, employees, transactions, wire_transfers
+------------------------------------------------------------
+[SAFE/RECOMMEND] stable_classic_tz_catalog.hr_db | `svc-aml-engine` | SELECT
+  raw grants:       3 tables (1:1)
+  grouped proposal: GRANT SELECT ON SCHEMA stable_classic_tz_catalog.hr_db TO `svc-aml-engine`;
+  reduction:        3 -> 1
+  coverage:         3 / 3 known tables (100.0%)
+  over-grant delta: none
+  !! PROVISIONAL:   'none' is measured vs Ranger-known tables only. Any metastore table without a Ranger policy is invisible here and would be swept in. Verify against the live metastore (--metastore-crosscheck) before collapsing.
+------------------------------------------------------------
+[SAFE/RECOMMEND] stable_classic_tz_catalog.hr_db | `team_compliance` | SELECT
+  raw grants:       3 tables (1:1)
+  grouped proposal: GRANT SELECT ON SCHEMA stable_classic_tz_catalog.hr_db TO `team_compliance`;
+  reduction:        3 -> 1
+  coverage:         3 / 3 known tables (100.0%)
+  over-grant delta: none
+  !! PROVISIONAL:   'none' is measured vs Ranger-known tables only. Any metastore table without a Ranger policy is invisible here and would be swept in. Verify against the live metastore (--metastore-crosscheck) before collapsing.
+------------------------------------------------------------
+[SAFE/RECOMMEND] stable_classic_tz_catalog.sales_db | `svc-aml-engine` | SELECT
+  raw grants:       3 tables (1:1)
+  grouped proposal: GRANT SELECT ON SCHEMA stable_classic_tz_catalog.sales_db TO `svc-aml-engine`;
+  reduction:        3 -> 1
+  coverage:         3 / 3 known tables (100.0%)
+  over-grant delta: none
+  !! PROVISIONAL:   'none' is measured vs Ranger-known tables only. Any metastore table without a Ranger policy is invisible here and would be swept in. Verify against the live metastore (--metastore-crosscheck) before collapsing.
+------------------------------------------------------------
+[SAFE/RECOMMEND] stable_classic_tz_catalog.sales_db | `team_compliance` | SELECT
+  raw grants:       3 tables (1:1)
+  grouped proposal: GRANT SELECT ON SCHEMA stable_classic_tz_catalog.sales_db TO `team_compliance`;
+  reduction:        3 -> 1
+  coverage:         3 / 3 known tables (100.0%)
+  over-grant delta: none
+  !! PROVISIONAL:   'none' is measured vs Ranger-known tables only. Any metastore table without a Ranger policy is invisible here and would be swept in. Verify against the live metastore (--metastore-crosscheck) before collapsing.
+------------------------------------------------------------
+[REDUNDANT/info] stable_classic_tz_catalog.team01_retail_banking | `rb_admin` | SELECT
+  raw grants:       3 tables (1:1)
+  grouped proposal: GRANT SELECT ON SCHEMA stable_classic_tz_catalog.team01_retail_banking TO `rb_admin`;
+  note:             principal ALREADY has this privilege at schema level — table grants are redundant.
+  coverage:         3 / 4 known tables (75.0%)
+  over-grant delta: +1 tables would become newly accessible: transactions
+------------------------------------------------------------
+[REDUNDANT/info] stable_classic_tz_catalog.team01_retail_banking | `rb_analyst` | SELECT
+  raw grants:       3 tables (1:1)
+  grouped proposal: GRANT SELECT ON SCHEMA stable_classic_tz_catalog.team01_retail_banking TO `rb_analyst`;
+  note:             principal ALREADY has this privilege at schema level — table grants are redundant.
+  coverage:         3 / 4 known tables (75.0%)
+  over-grant delta: +1 tables would become newly accessible: transactions
+------------------------------------------------------------
+[REDUNDANT/info] stable_classic_tz_catalog.team01_retail_banking | `rb_manager` | SELECT
+  raw grants:       3 tables (1:1)
+  grouped proposal: GRANT SELECT ON SCHEMA stable_classic_tz_catalog.team01_retail_banking TO `rb_manager`;
+  note:             principal ALREADY has this privilege at schema level — table grants are redundant.
+  coverage:         3 / 4 known tables (75.0%)
+  over-grant delta: +1 tables would become newly accessible: transactions
+------------------------------------------------------------
+[RISKY/info] stable_classic_tz_catalog.team01_retail_banking | `team_analytics` | MODIFY
+  raw grants:       1 tables (1:1)
+  grouped proposal: GRANT MODIFY ON SCHEMA stable_classic_tz_catalog.team01_retail_banking TO `team_analytics`;
+  reduction:        1 -> 1
+  coverage:         1 / 4 known tables (25.0%)
+  over-grant delta: +3 tables would become newly accessible: credit_cards, customer_accounts, loan_applications
+------------------------------------------------------------
+[RISKY/info] stable_classic_tz_catalog.team01_retail_banking | `team_analytics` | SELECT
+  raw grants:       1 tables (1:1)
+  grouped proposal: GRANT SELECT ON SCHEMA stable_classic_tz_catalog.team01_retail_banking TO `team_analytics`;
+  reduction:        1 -> 1
+  coverage:         1 / 4 known tables (25.0%)
+  over-grant delta: +3 tables would become newly accessible: credit_cards, customer_accounts, loan_applications
+------------------------------------------------------------
+[REDUNDANT/info] stable_classic_tz_catalog.team01_retail_banking | `team_retail_banking` | MODIFY
+  raw grants:       1 tables (1:1)
+  grouped proposal: GRANT MODIFY ON SCHEMA stable_classic_tz_catalog.team01_retail_banking TO `team_retail_banking`;
+  note:             principal ALREADY has this privilege at schema level — table grants are redundant.
+  coverage:         1 / 4 known tables (25.0%)
+  over-grant delta: +3 tables would become newly accessible: credit_cards, customer_accounts, loan_applications
+------------------------------------------------------------
+[REDUNDANT/info] stable_classic_tz_catalog.team01_retail_banking | `team_retail_banking` | SELECT
+  raw grants:       4 tables (1:1)
+  grouped proposal: GRANT SELECT ON SCHEMA stable_classic_tz_catalog.team01_retail_banking TO `team_retail_banking`;
+  note:             principal ALREADY has this privilege at schema level — table grants are redundant.
+  coverage:         4 / 4 known tables (100.0%)
+  over-grant delta: none
