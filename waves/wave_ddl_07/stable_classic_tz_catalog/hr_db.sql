@@ -1,0 +1,14 @@
+-- ============================================================
+-- hr_db -> stable_classic_tz_catalog.hr_db
+-- Generated: 2026-07-23 19:39:45
+-- Policies: 1 grants, 0 masks, 0 row filters, 0 deny/revoke
+-- ============================================================
+
+-- GRANTS
+-- ----------------------------------------------------------
+GRANT SELECT ON TABLE stable_classic_tz_catalog.hr_db.transactions TO `svc-aml-engine`;  -- citi_aml_investigations
+GRANT SELECT ON TABLE stable_classic_tz_catalog.hr_db.transactions TO `team_compliance`;  -- citi_aml_investigations
+GRANT SELECT ON TABLE stable_classic_tz_catalog.hr_db.accounts TO `svc-aml-engine`;  -- citi_aml_investigations
+GRANT SELECT ON TABLE stable_classic_tz_catalog.hr_db.accounts TO `team_compliance`;  -- citi_aml_investigations
+GRANT SELECT ON TABLE stable_classic_tz_catalog.hr_db.employees TO `svc-aml-engine`;  -- citi_aml_investigations
+GRANT SELECT ON TABLE stable_classic_tz_catalog.hr_db.employees TO `team_compliance`;  -- citi_aml_investigations

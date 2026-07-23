@@ -1,0 +1,170 @@
+-- ============================================================
+-- ORPHAN HDFS POLICIES (no matching Hive database)
+-- These paths have Ranger policies but no corresponding Hive tables.
+-- Decide: external table? UC Volume? Out of scope?
+-- ============================================================
+
+-- Policy: kms-audit-path
+-- Paths: /ranger/audit/kms
+-- Principals: hive, hdfs, keyadmin, mapred
+-- ACTION REQUIRED: Map to UC resource or mark out of scope
+
+-- Policy: hbase-archive
+-- Paths: /hbase/archive
+-- Principals: hbase
+-- ACTION REQUIRED: Map to UC resource or mark out of scope
+
+-- Policy: hdfs_team01_retail_banking_retail_banking
+-- Paths: /data/retail_banking
+-- Principals: svc_retail_banking_etl, team_retail_banking
+-- ACTION REQUIRED: Map to UC resource or mark out of scope
+
+-- Policy: hdfs_team01_retail_banking_raw
+-- Paths: /data/retail_banking/raw
+-- Principals: svc_retail_banking_etl, team_retail_banking
+-- ACTION REQUIRED: Map to UC resource or mark out of scope
+
+-- Policy: hdfs_team01_retail_banking_curated
+-- Paths: /data/retail_banking/curated
+-- Principals: svc_retail_banking_etl, team_retail_banking
+-- ACTION REQUIRED: Map to UC resource or mark out of scope
+
+-- Policy: hdfs_team02_wealth_mgmt_wealth_mgmt
+-- Paths: /data/wealth_mgmt
+-- Principals: team_wealth_mgmt, svc_wealth_mgmt_etl
+-- ACTION REQUIRED: Map to UC resource or mark out of scope
+
+-- Policy: hdfs_team02_wealth_mgmt_raw
+-- Paths: /data/wealth_mgmt/raw
+-- Principals: team_wealth_mgmt, svc_wealth_mgmt_etl
+-- ACTION REQUIRED: Map to UC resource or mark out of scope
+
+-- Policy: hdfs_team03_risk_analytics_risk
+-- Paths: /data/risk
+-- Principals: team_risk_analytics, svc_risk_etl
+-- ACTION REQUIRED: Map to UC resource or mark out of scope
+
+-- Policy: hdfs_team03_risk_analytics_models
+-- Paths: /data/risk/models
+-- Principals: team_risk_analytics, svc_risk_etl
+-- ACTION REQUIRED: Map to UC resource or mark out of scope
+
+-- Policy: hdfs_team03_risk_analytics_market_data
+-- Paths: /data/risk/market_data
+-- Principals: team_risk_analytics, svc_risk_etl
+-- ACTION REQUIRED: Map to UC resource or mark out of scope
+
+-- Policy: hdfs_team04_compliance_compliance
+-- Paths: /data/compliance
+-- Principals: svc_compliance_etl, team_compliance
+-- ACTION REQUIRED: Map to UC resource or mark out of scope
+
+-- Policy: hdfs_team04_compliance_aml
+-- Paths: /data/compliance/aml
+-- Principals: svc_compliance_etl, team_compliance
+-- ACTION REQUIRED: Map to UC resource or mark out of scope
+
+-- Policy: hdfs_team04_compliance_kyc
+-- Paths: /data/compliance/kyc
+-- Principals: svc_compliance_etl, team_compliance
+-- ACTION REQUIRED: Map to UC resource or mark out of scope
+
+-- Policy: hdfs_team05_treasury_treasury
+-- Paths: /data/treasury
+-- Principals: team_treasury, svc_treasury_etl
+-- ACTION REQUIRED: Map to UC resource or mark out of scope
+
+-- Policy: hdfs_team05_treasury_fx
+-- Paths: /data/treasury/fx
+-- Principals: team_treasury, svc_treasury_etl
+-- ACTION REQUIRED: Map to UC resource or mark out of scope
+
+-- Policy: hdfs_team06_operations_operations
+-- Paths: /data/operations
+-- Principals: team_operations, svc_ops_etl
+-- ACTION REQUIRED: Map to UC resource or mark out of scope
+
+-- Policy: hdfs_team06_operations_settlements
+-- Paths: /data/operations/settlements
+-- Principals: team_operations, svc_ops_etl
+-- ACTION REQUIRED: Map to UC resource or mark out of scope
+
+-- Policy: hdfs_team07_data_platform_platform
+-- Paths: /data/platform
+-- Principals: team_data_platform, svc_data_platform_etl
+-- ACTION REQUIRED: Map to UC resource or mark out of scope
+
+-- Policy: hdfs_team07_data_platform_staging
+-- Paths: /data/platform/staging
+-- Principals: team_data_platform, svc_data_platform_etl
+-- ACTION REQUIRED: Map to UC resource or mark out of scope
+
+-- Policy: hdfs_team07_data_platform_archive
+-- Paths: /data/platform/archive
+-- Principals: team_data_platform, svc_data_platform_etl
+-- ACTION REQUIRED: Map to UC resource or mark out of scope
+
+-- Policy: hdfs_team08_credit_risk_credit_risk
+-- Paths: /data/credit_risk
+-- Principals: svc_credit_risk_etl, team_credit_risk
+-- ACTION REQUIRED: Map to UC resource or mark out of scope
+
+-- Policy: hdfs_team08_credit_risk_models
+-- Paths: /data/credit_risk/models
+-- Principals: svc_credit_risk_etl, team_credit_risk
+-- ACTION REQUIRED: Map to UC resource or mark out of scope
+
+-- Policy: hdfs_team09_market_risk_market_risk
+-- Paths: /data/market_risk
+-- Principals: svc_market_risk_etl, team_market_risk
+-- ACTION REQUIRED: Map to UC resource or mark out of scope
+
+-- Policy: hdfs_team09_market_risk_sensitivities
+-- Paths: /data/market_risk/sensitivities
+-- Principals: svc_market_risk_etl, team_market_risk
+-- ACTION REQUIRED: Map to UC resource or mark out of scope
+
+-- Policy: hdfs_team10_corporate_banking_corp_banking
+-- Paths: /data/corp_banking
+-- Principals: team_corp_banking, svc_corp_banking_etl
+-- ACTION REQUIRED: Map to UC resource or mark out of scope
+
+-- Policy: hdfs_team10_corporate_banking_deals
+-- Paths: /data/corp_banking/deals
+-- Principals: team_corp_banking, svc_corp_banking_etl
+-- ACTION REQUIRED: Map to UC resource or mark out of scope
+
+-- Policy: hdfs_orphan_legacy_reports
+-- Paths: /data/legacy/reports
+-- Principals: team_data_platform
+-- ACTION REQUIRED: Map to UC resource or mark out of scope
+
+-- Policy: hdfs_orphan_temp_staging
+-- Paths: /data/tmp/staging
+-- Principals: team_data_platform
+-- ACTION REQUIRED: Map to UC resource or mark out of scope
+
+-- Policy: hdfs_orphan_archive_2020
+-- Paths: /data/archive/2020
+-- Principals: team_operations
+-- ACTION REQUIRED: Map to UC resource or mark out of scope
+
+-- Policy: hdfs_orphan_vendor_feeds
+-- Paths: /data/external/vendor_feeds
+-- Principals: team_data_platform
+-- ACTION REQUIRED: Map to UC resource or mark out of scope
+
+-- Policy: custwarn_hdfs_deny_legacy_reports
+-- Paths: /data/legacy/reports
+-- Principals: team_data_platform
+-- ACTION REQUIRED: Map to UC resource or mark out of scope
+
+-- Policy: custwarn_hdfs_deny_vendor_feeds
+-- Paths: /data/external/vendor_feeds
+-- Principals: 
+-- ACTION REQUIRED: Map to UC resource or mark out of scope
+
+-- Policy: custwarn_hdfs_deny_archive_2020
+-- Paths: /data/archive/2020
+-- Principals: 
+-- ACTION REQUIRED: Map to UC resource or mark out of scope
